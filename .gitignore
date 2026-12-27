@@ -7,3 +7,7 @@ current/fresh_simulation_output/
 *.aux
 *.blg
 *.log.tmp
+
+# Keep local Python caches out of the distributed analysis.
+analysis/**/__pycache__/
+analysis/**/*.pyc

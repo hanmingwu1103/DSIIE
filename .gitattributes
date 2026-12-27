@@ -4,3 +4,4 @@
 
 # Preserve scientific source and archive bytes: protocol hashes are byte based.
 current/** -text
+analysis/** -text

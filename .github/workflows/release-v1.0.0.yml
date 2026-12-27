@@ -1,0 +1,32 @@
+name: Publish DSIIE v1.0.0
+on:
+  push:
+    branches: ['release/v1.0.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'hanmingwu1103/DSIIE' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the public distribution
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the exact distribution and check the aggregate tables
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD:analysis)" = "f6eb5df950ba2ed8267be2289c7af93e2f7f1a86"
+          test "$(git ls-files | wc -l)" -eq 87
+          python3 analysis/run_checks.py
+          git archive --format=zip --prefix=DSIIE-1.0.0/ -o DSIIE-v1.0.0.zip HEAD -- README.md LICENSE .gitattributes analysis
+          sha256sum DSIIE-v1.0.0.zip > DSIIE-v1.0.0.zip.sha256
+      - name: Create the versioned GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 DSIIE-v1.0.0.zip DSIIE-v1.0.0.zip.sha256 \
+            --repo hanmingwu1103/DSIIE --target "$GITHUB_SHA" --latest \
+            --title "DSIIE v1.0.0 — Analysis code and aggregate results" \
+            --notes-file RELEASE.md

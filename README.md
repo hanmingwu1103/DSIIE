@@ -1,9 +1,9 @@
 # DSIIE
 
 **Dispersion-based sliced inverse interval estimation for sufficient dimension reduction**  
-Yvonne Chen and Han-Ming Wu
+Yi-Fan Chen and [Han-Ming Wu](https://orcid.org/0000-0001-9464-3127)
 
-DSIIE partitions each response slice into smaller cells and aggregates their interval information. This repository provides R and Python research code for studying how the choice of resolution affects subspace recovery and prediction.
+DSIIE fits an oriented box to each cell within a response slice and compares the means and covariances of the resulting mixtures across slices. This repository provides R and Python research code for studying how the choice of resolution affects subspace recovery and prediction.
 
 ## Start with the revised analysis
 
@@ -35,4 +35,8 @@ The versioned distribution excludes observation-level predictions, validation as
 
 The code is licensed under [GPL version 2 or later](LICENSE). The data retain their original licences. Please cite the original providers listed in the [analysis input register](https://github.com/hanmingwu1103/DSIIE/blob/98280f845bb07a7b1029c1441555434beb6e9411/current/data/analysis_ready/sources.csv) and [processed data register](https://github.com/hanmingwu1103/DSIIE/blob/98280f845bb07a7b1029c1441555434beb6e9411/current/data/sources.csv).
 
-When citing this software, include the authors, article title, version **v1.0.0** and the [release URL](https://github.com/hanmingwu1103/DSIIE/releases/tag/v1.0.0).
+## Citing the software
+
+Chen, Y.-F., & Wu, H.-M. (2026). *DSIIE: Dispersion-based sliced inverse interval estimation for sufficient dimension reduction* (Version 1.0.0) [Computer software]. [GitHub](https://github.com/hanmingwu1103/DSIIE/releases/tag/v1.0.0).
+
+Please use **Yi-Fan Chen** for the first author when citing this work, including the archived releases. The original files are preserved so that their published checksums remain valid. Machine-readable citation details are available in [CITATION.cff](CITATION.cff).

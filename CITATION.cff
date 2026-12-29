@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the DSIIE software using the authors and version below."
+type: software
+title: "DSIIE: Dispersion-based sliced inverse interval estimation for sufficient dimension reduction"
+authors:
+  - family-names: Chen
+    given-names: Yi-Fan
+  - family-names: Wu
+    given-names: Han-Ming
+    orcid: "https://orcid.org/0000-0001-9464-3127"
+version: "1.0.0"
+date-released: 2026-12-27
+repository-code: "https://github.com/hanmingwu1103/DSIIE"
+url: "https://github.com/hanmingwu1103/DSIIE/releases/tag/v1.0.0"
+license: GPL-2.0-or-later
